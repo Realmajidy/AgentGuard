@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AgentGuard.Integrations\AgentGuard.Integrations.csproj" />
+    <ProjectReference Include="..\..\src\AgentGuard.Infrastructure\AgentGuard.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

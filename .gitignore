@@ -1,0 +1,47 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+*.vsidx
+.vs/
+.vscode/
+
+# Release binaries belong on GitHub Releases, never inside git commits
+Installed/
+release/
+release-assets/
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.msi
+*.msix
+*.pdb
+
+# Local runtime state, data, and secrets
+.agentguard/
+.agents/skills/
+data/
+logs/
+backups/
+state/
+operations/
+quarantine/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.log
+*.jsonl
+*.bak
+*.tmp
+*.env
+settings.json
+efficiency.json
+
+# OS files
+.DS_Store
+Thumbs.db

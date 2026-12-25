@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\AgentGuard.Infrastructure\AgentGuard.Infrastructure.csproj" />
+    <EmbeddedResource Include="../../assets/*/*.md" LogicalName="%(Filename).md" />
+    <EmbeddedResource Include="../../assets/Shared/handoff/SKILL.md" LogicalName="handoff.skill" />
+    <EmbeddedResource Include="../../assets/Shared/efficiency-report/SKILL.md" LogicalName="efficiency-report.skill" />
+    <ProjectReference Include="..\AgentGuard.Core\AgentGuard.Core.csproj" />
+  </ItemGroup>
+</Project>

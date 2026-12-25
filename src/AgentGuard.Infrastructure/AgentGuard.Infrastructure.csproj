@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" />
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" />
+    <PackageReference Include="System.Management" />
+    <ProjectReference Include="..\AgentGuard.Core\AgentGuard.Core.csproj" />
+    <ProjectReference Include="..\AgentGuard.Contracts\AgentGuard.Contracts.csproj" />
+  </ItemGroup>
+</Project>

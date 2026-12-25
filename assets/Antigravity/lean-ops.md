@@ -1,0 +1,1 @@
+Inspect the smallest relevant source set. Read generated files, dependencies and lockfiles only when needed. Use documented quiet options and preserve diagnostics and test summaries. Stop your temporary watchers and servers when finished. Ground handoffs in verified changes and include the next action.

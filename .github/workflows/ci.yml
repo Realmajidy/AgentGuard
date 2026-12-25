@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore AgentGuard.sln --configfile nuget.config -p:Platform=x64
+
+      - name: Build
+        run: dotnet build AgentGuard.sln -c Release --no-restore -p:Platform=x64
+
+      - name: Test
+        run: dotnet test AgentGuard.sln -c Release --no-build -p:Platform=x64 --verbosity normal

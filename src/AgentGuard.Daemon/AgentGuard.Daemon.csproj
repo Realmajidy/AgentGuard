@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentGuard.Safety.Tests" />
+    <ProjectReference Include="..\AgentGuard.Infrastructure\AgentGuard.Infrastructure.csproj" />
+    <ProjectReference Include="..\AgentGuard.Integrations\AgentGuard.Integrations.csproj" />
+  </ItemGroup>
+</Project>

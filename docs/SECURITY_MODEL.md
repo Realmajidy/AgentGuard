@@ -1,0 +1,15 @@
+# Security model
+
+The automation lists in settings.json grant ongoing authority over specific files. Keep them empty for monitoring alone. Recovered or unavailable settings disable automation. Manual CLI changes require --apply. Scheduled changes are authorized by the explicit lists and reuse the per-file checks and shared writer lock. The session journal can include a process path, alert details and maintenance results. Secure it along with backups and approvals. Project roots grant discovery only.
+
+All paths accepted by settings, discovery, maintenance and hooks follow one canonical policy: an absolute local fixed-drive path (`X:\...`) with no UNC/device paths, forward slashes, alternate data streams, relative segments, trailing dots or spaces. Reparse points anywhere along an existing ancestor chain are rejected for write operations. A path on a drive other than G is allowed; keep the executable directory and data root writable only by trusted principals.
+
+Both processes run as the signed-in user. IPC exposes read-only status including local paths and process identifiers. The daemon uses limited query rights and reads file metadata for agent discovery. The single-instance handles are per user and per Windows session. IPC rejects network identities and different Windows sessions.
+
+Settings are schema-validated and bounded to 16 KiB. Unknown members are ignored so a newer version or a manual annotation cannot invalidate the file; all known values are still bounds-checked. The daemon reads settings at startup and on change and exposes the load state. A malformed primary can fall back to the last valid backup. If neither exists, defaults apply. If neither is readable or valid, the UI reports that defaults are in use. The settings writer uses an exclusive writer lock, a same-directory temporary file, an atomic replacement and the previous version as backup. It refuses to overwrite an unreadable or invalid primary.
+
+Use a private per-user data directory. IPC authenticates the account and session, not a particular executable from that account. A process running as the same user in the same session lies within the foundation trust boundary.
+
+The daemon records fixed lifecycle events with UTC timestamps and keeps one rotated log per daemon session. It writes no project contents to logs. The separate maintenance command path accepts explicit local targets and requires --apply for changes. No pipe message can initiate these operations. Protect the operation directory, which holds local backups and receipts. See [maintenance and recovery](INTEGRATION_GUIDE.md) for boundaries and interruption handling.
+
+Hook installation only manages AgentGuard's own entries. Codex PreToolUse rewrites the command text for a single literal `.log` read and leaves permission approval to the client; it never returns an explicit allow decision. Generated hook commands quote each path and resolve `dotnet.exe` from `AGENTGUARD_DOTNET`, `DOTNET_ROOT`, the dotnet directory beside the workspace drive, or PATH. Hooks are opt-in and fail open with an empty JSON object.

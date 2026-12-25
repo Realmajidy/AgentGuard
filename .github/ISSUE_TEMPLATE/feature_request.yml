@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest an improvement or new capability for AgentGuard
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the workflow gap or user need clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should the feature look and behave in AgentGuard?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context (Optional)
+      description: Screenshots, agent CLI version, Windows setup, or edge cases.

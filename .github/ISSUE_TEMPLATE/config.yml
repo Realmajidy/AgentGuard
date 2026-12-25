@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Releases & Downloads
+    url: https://github.com/Realmajidy/AgentGuard/releases
+    about: Download the latest official Windows x64 build.
+  - name: Security Policy
+    url: https://github.com/Realmajidy/AgentGuard/blob/main/SECURITY.md
+    about: Report vulnerabilities safely without exposing sensitive data.

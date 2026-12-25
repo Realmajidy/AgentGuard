@@ -1,0 +1,66 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in AgentGuard
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **AgentGuard**.
+        **Security reminder:** Never paste raw private logs, API keys, tokens, conversation databases, or sensitive local file paths.
+  - type: input
+    id: version
+    attributes:
+      label: AgentGuard Version
+      placeholder: "e.g., v2.0.1"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows Version
+      placeholder: "e.g., Windows 11 24H2 (26100)"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Dashboard (AgentGuard.UI)
+        - Monitoring Daemon (AgentGuard.Daemon)
+        - Token Guardian / Output Filter
+        - Codex / Antigravity Hooks
+        - Storage Health (NVMe / ATA SMART)
+        - Maintenance CLI (SQLite / Logs / Junctions)
+        - Build / Installer
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Launch AgentGuard
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Redacted Output / Error Details (Optional)
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety Confirmation
+      options:
+        - label: I confirm I removed all secrets, tokens, private logs, and sensitive local paths.
+          required: true

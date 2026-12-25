@@ -1,0 +1,1 @@
+Prefer targeted searches and source files. Skip generated bundles, dependency trees, caches and lockfiles unless required. Use supported quiet flags and retain warnings, failures and final test summaries. Stop temporary servers you started when finished. For handoffs, verify changes and name the next concrete action.
