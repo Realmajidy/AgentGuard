@@ -17,10 +17,12 @@ public static class LocalIpc
     {
         using var identity = WindowsIdentity.GetCurrent();
         var user = identity.User ?? throw new InvalidOperationException("The current Windows token has no user SID.");
+        var owner = identity.Owner ?? user;
 
-        // Use the user SID for access, explicitly exclude SMB clients, and verify the session after connection.
+        // Match the token's default owner so PipeOptions.CurrentUserOnly also works when elevated,
+        // while restricting the DACL strictly to the current user SID and denying network identities.
         var security = new PipeSecurity();
-        security.SetOwner(user);
+        security.SetOwner(owner);
         security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
         security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null),
             PipeAccessRights.FullControl, AccessControlType.Deny));

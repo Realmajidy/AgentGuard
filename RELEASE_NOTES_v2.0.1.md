@@ -6,7 +6,7 @@ Windows 10 / 11 (`x64`) · English & فارسی · MIT License (Open Source)
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |
-| `AgentGuard-2.0.1-x64.zip` | 43.15 MB | `616B91E6D76328D24AEEFC024EC4263D48C6565CCA89C3A836CC475AB2405E72` |
+| `AgentGuard-2.0.1-x64.zip` | 43.15 MB | `75D14B5E3FB942F42BB96F8F0D2ED47BC9A6F90EDE9858E492C8ACE87FEBF0E4` |
 | `Install.ps1` + `Setup.cmd` | < 4 KB | Included in `SHA256SUMS.txt` |
 | `SHA256SUMS.txt` | < 1 KB | Included in assets |
 
@@ -21,6 +21,7 @@ Requires a local **.NET 10 x64 runtime**. Extract and run `Launch.cmd`, or keep 
 - **Forward-compatible JSON & shared profiles:** Unknown fields are ignored in settings and efficiency ledgers (with disk flush + `.bak` recovery); hooks, CLI, and Playground share one `Optimizer.FromSettings` profile mapping.
 - **Context scan & UI fixes:** Honors `.agentguard.json`, narrows sensitive-file false positives (no longer flagging ordinary names like `tokenizer.cs` or `author.cs`), reads the assembly version in About, skips zero-saving Playground copies, and guards tray/polling/close paths.
 - **Open-source release:** Clean `nuget.config` pointing to `nuget.org`, MIT License, GitHub Actions CI, issue/PR templates, `SECURITY.md`, `CONTRIBUTING.md`, and `THIRD_PARTY_NOTICES.md`.
+- **Elevated IPC fix:** Matched the named pipe security descriptor owner to the process token's default owner (`identity.Owner ?? user`) while keeping the DACL strictly scoped to `identity.User` and denying network identities, fixing `PipeOptions.CurrentUserOnly` under elevated Windows sessions (including GitHub Actions `windows-latest`).
 
 Verified with `build.ps1 -Offline -Configuration Release -Publish`: **98 / 98 tests passed** (`Core`: 21, `Infrastructure`: 6, `Integration`: 9, `Safety`: 62), 0 warnings, 0 errors.
 

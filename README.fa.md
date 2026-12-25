@@ -161,12 +161,12 @@ Get-FileHash -Algorithm SHA256 .\AgentGuard-2.0.1-x64.zip
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left" dir="ltr"><code>AgentGuard-2.0.1-x64.zip</code></td><td align="left" dir="ltr"><code>616B91E6D76328D24AEEFC024EC4263D48C6565CCA89C3A836CC475AB2405E72</code></td></tr>
-    <tr><td align="left" dir="ltr"><code>src/AgentGuard.UI/AgentGuard.UI.exe</code></td><td align="left" dir="ltr"><code>FF98B5A5265A761CA774849047105B6F9B2B64553DAA1A29DE31E8AF27327AC5</code></td></tr>
-    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Daemon.exe</code></td><td align="left" dir="ltr"><code>0BF3EE6E14D0448F8D6AA29EFBC2396FD3EDB2599B0BF9850C73B9619386FC0C</code></td></tr>
-    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Core.dll</code></td><td align="left" dir="ltr"><code>201F6CA81BBEE063E267DF5DD71033879F48A408938F50FDA1DB50EB0E307B09</code></td></tr>
-    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Infrastructure.dll</code></td><td align="left" dir="ltr"><code>99B460B93F396DD59FB03C78EB1F86BC3AC833B9E6D304C2E90FA2CC1C6E47A8</code></td></tr>
-    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Integrations.dll</code></td><td align="left" dir="ltr"><code>2DF2F4981CBED04C9D6D0AC98684C0C671BF006C4AB87DB77950CFC0B788838D</code></td></tr>
+    <tr><td align="left" dir="ltr"><code>AgentGuard-2.0.1-x64.zip</code></td><td align="left" dir="ltr"><code>75D14B5E3FB942F42BB96F8F0D2ED47BC9A6F90EDE9858E492C8ACE87FEBF0E4</code></td></tr>
+    <tr><td align="left" dir="ltr"><code>src/AgentGuard.UI/AgentGuard.UI.exe</code></td><td align="left" dir="ltr"><code>8B044508457ACC891D7C76C698D459F0EBD93AFC5E5391E5343E7878ABAAFAF3</code></td></tr>
+    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Daemon.exe</code></td><td align="left" dir="ltr"><code>D94905BDC3EE824210D58F432CDC450067BDD8886341739C9CE238D77ACEC443</code></td></tr>
+    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Core.dll</code></td><td align="left" dir="ltr"><code>54EC73548F625F22DCB3DCFF9696EDA1231722625F46F25564ADE604D3810C38</code></td></tr>
+    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Infrastructure.dll</code></td><td align="left" dir="ltr"><code>E5979B0215966FB05EBF4C2F4CFB98BEDC4741C208FB7FD55CE7C3E1AC949545</code></td></tr>
+    <tr><td align="left" dir="ltr"><code>src/AgentGuard.Daemon/AgentGuard.Integrations.dll</code></td><td align="left" dir="ltr"><code>5C8B80B1B32D17022254A2C8CCD695E94172FF09FE5572E825A77C254EA99F0C</code></td></tr>
   </tbody>
 </table>
 
